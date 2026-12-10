@@ -1,0 +1,5 @@
+,A1 Hand-crafted features,A2 TF-IDF / Bag-of-Words,A3 Word embeddings,A4 Hybrid TF-IDF + embeddings
+anger,0.673,0.793,0.755,0.793
+joy,0.704,0.705,0.693,0.724
+optimism,0.293,0.456,0.455,0.478
+sadness,0.573,0.712,0.631,0.697

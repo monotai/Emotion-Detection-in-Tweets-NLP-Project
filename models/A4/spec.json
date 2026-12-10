@@ -1,0 +1,11 @@
+{
+  "approach": "A4",
+  "config": "alpha=0.2, C=1",
+  "val_macro_f1": 0.6198,
+  "fit_time": 7.82,
+  "a2_prep_col": "clean_no_stop",
+  "a3_source": "pretrained glove-twitter-100",
+  "a3_use_idf": false,
+  "alpha": 0.2,
+  "C": 1
+}

@@ -1,0 +1,112 @@
+random_state: 42
+
+labels:
+  - anger
+  - joy
+  - optimism
+  - sadness
+
+colors:
+  anger: "#d62728"
+  joy: "#ff9f1c"
+  optimism: "#2ca02c"
+  sadness: "#1f77b4"
+
+paths:
+  raw_data_dir: "data/raw"
+  processed_data_dir: "data/processed"
+  models_dir: "models"
+  results_dir: "results"
+  tables_dir: "results/tables"
+  figures_dir: "results/figures"
+
+preprocessing:
+  variants:
+    full_preprocessing:
+      label: "full preprocessing"
+      remove_stopwords: true
+      stem: true
+    no_stemming:
+      label: "no stemming"
+      remove_stopwords: true
+      stem: false
+    no_stopword_removal:
+      label: "no stop-word removal"
+      remove_stopwords: false
+      stem: true
+    only_cleaning:
+      label: "only cleaning"
+      remove_stopwords: false
+      stem: false
+
+a1:
+  feature_sets:
+    six_original:
+      - x1_pos_words
+      - x2_neg_words
+      - x3_negation
+      - x4_pronouns
+      - x5_exclamation
+      - x6_log_length
+    all_14:
+      - x1_pos_words
+      - x2_neg_words
+      - x3_negation
+      - x4_pronouns
+      - x5_exclamation
+      - x6_log_length
+      - x7_question
+      - x8_hashtags
+      - x9_caps_ratio
+      - x10_elongated
+      - seed_anger
+      - seed_joy
+      - seed_optimism
+      - seed_sadness
+
+a2:
+  vocab_grid:
+    min_df: [1, 2, 3, 5]
+    max_features: [null, 3000, 1000]
+  tuning_grids:
+    Logistic Regression:
+      C: [0.3, 1, 3, 10, 30]
+      class_weight: [null, "balanced"]
+    Linear SVM:
+      C: [0.03, 0.1, 0.3, 1]
+      class_weight: [null, "balanced"]
+    Naive Bayes:
+      alpha: [0.1, 0.3, 1.0]
+    Complement NB:
+      alpha: [0.1, 0.3, 1.0]
+
+a3:
+  skipgram_variants:
+    skip-gram window=2:
+      sg: 1
+      window: 2
+    skip-gram window=5:
+      sg: 1
+      window: 5
+    skip-gram window=10:
+      sg: 1
+      window: 10
+    CBOW window=5:
+      sg: 0
+      window: 5
+  word2vec_params:
+    negative: 5
+    ns_exponent: 0.75
+    vector_size: 100
+    min_count: 2
+    epochs: 40
+    workers: 2
+  pretrained_names:
+    - "glove-twitter-100"
+
+a4:
+  alpha_grid: [0.02, 0.05, 0.1, 0.2]
+  C_grid: [1, 3, 10]
+
+evaluation:
+  bootstrap_resamples: 500

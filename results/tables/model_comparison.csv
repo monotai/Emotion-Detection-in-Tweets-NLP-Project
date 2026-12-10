@@ -1,0 +1,6 @@
+approach,val_macro_f1,test_accuracy,test_macro_f1,test_weighted_f1,config
+A4 Hybrid TF-IDF + embeddings,0.6198,0.7262,0.6731,0.7227,"alpha=0.2, C=1"
+A2 TF-IDF / Bag-of-Words,0.6344,0.722,0.6665,0.72,Complement NB {'alpha': 1.0}
+A3 Word embeddings,0.5836,0.6854,0.6335,0.6801,pretrained glove-twitter-100 | mean | LR C=0.1
+A1 Hand-crafted features,0.5083,0.6045,0.5607,0.6211,all 14 features | Logistic Regression (balanced)
+Majority class (reference),0.1498,0.3927,0.141,0.2214,most_frequent

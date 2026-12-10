@@ -1,62 +1,49 @@
-# Emotion Detection in Tweets
+# Emotion Detection in Tweets — Modular NLP Project
 
-In this project I predict the emotion of a tweet (`anger`, `joy`, `optimism` or `sadness`) and compare four ways of turning text into features. Everything is in one notebook, `Tweet-Emotion-Detection.ipynb`, that I run from top to bottom.
+**Task:** Multiclass text classification — predicting the emotion expressed in a tweet (`anger`, `joy`, `optimism`, `sadness`).  
+**Dataset:** [TweetEval — emotion subset](https://huggingface.co/datasets/cardiffnlp/tweet_eval) (5,052 tweets: 3,257 train / 374 validation / 1,421 test).
 
-## Dataset
+---
 
-I use the **emotion** subset of [TweetEval](https://huggingface.co/datasets/cardiffnlp/tweet_eval): 3,257 training, 374 validation and 1,421 test tweets (5,052 in total). The classes are imbalanced: anger is 43.0 % of train and optimism only 9.0 %. A model that always says "anger" gets 42.8 % accuracy on validation but only 0.15 macro-F1, so **macro-F1 is my main metric**.
+## Project Architecture & Design Decisions
 
-## What I compared
+This repository refactors a monolithic 80-cell exploratory notebook into a reproducible, modular pipeline aligned with strict train/validation/test isolation:
 
-| ID | Approach | Idea |
-|---|---|---|
-| A1 | Hand-crafted features | 14 numbers per tweet (lexicon counts, negation, hashtags, caps, a small seed lexicon per emotion) + Logistic Regression / Random Forest |
-| A2 | Bag-of-Words / TF-IDF | Sparse word vectors, 7 classifiers, preprocessing, n-grams, vocabulary size and tuning, all chosen on validation |
-| A3 | Word embeddings | Averaged vectors from my own Skip-gram model and from pretrained GloVe-Twitter |
-| A4 | Hybrid | A2 and A3 features together in one Logistic Regression |
+1. **Preprocessing vs. Fitting Rule:**
+   - **Fit-free / dataset-level (`data/processed/`):** `clean_tweet` across all four preprocessing variants, surface token lists, and A1 hand-crafted features have no dataset-fitted parameters. They are computed once in `01_data_eda_preprocessing.ipynb` and stored in `data/processed/{train,val,test}.parquet`.
+   - **Fitted on train only (`models/A*/`):** Vectorizers, IDF weights, `StandardScaler` instances, and custom `Word2Vec` models depend on training data statistics and are saved inside each approach's model directory—never in `data/processed/`.
+2. **Explicit Model Selection (`spec.json`):**
+   - Each training notebook (`02` through `05`) tunes hyperparameters strictly on the validation set, logs all validation runs to `val_log.csv`, saves the winning artifact(s), and writes `spec.json`. Downstream steps (such as `05_train_A4_hybrid.ipynb` combining A2 and A3 representations, and `06_evaluation_prediction.ipynb`) read `spec.json` directly without re-running earlier notebooks.
+3. **One-Pass Evaluation & Clean Inference (`06_evaluation_prediction.ipynb`):**
+   - The test split (`data/processed/test.parquet`) is evaluated **once** in Notebook 06 to generate comparison tables, per-class F1 scores, confusion matrices, and 500-resample bootstrap confidence intervals, followed by an inference demo on unseen tweets.
+4. **Centralized Figures (`results/figures/`):**
+   - All EDA, validation selection, and test comparison plots are exported to `results/figures/` so the Technical Report can reference a single unified asset directory.
 
-**Rules I followed:** every choice is made on the validation set only, the test set is used once per finalist, and everything that is learned (vocabulary, IDF, scaler, embeddings) is fit on the training set only.
+---
 
-## Results (test set)
+## Setup & Execution Order
 
-| Approach | Accuracy | Macro-F1 | 95 % CI of macro-F1 |
-|---|---|---|---|
-| A4 Hybrid TF-IDF + embeddings | 0.726 | 0.673 | 0.644 to 0.703 |
-| A2 TF-IDF / Bag-of-Words (Complement NB) | 0.722 | 0.667 | 0.638 to 0.694 |
-| A3 Word embeddings (GloVe-Twitter) | 0.685 | 0.634 | 0.604 to 0.661 |
-| A1 Hand-crafted features | 0.605 | 0.561 | 0.535 to 0.584 |
-| Majority class (reference) | 0.393 | 0.141 | |
+### 1. Environment Setup
+```bash
+pip install -r requirements.txt
+```
 
-## Main findings
+### 2. Place Raw Data
+Place the three TweetEval emotion parquet splits (`train-*.parquet`, `validation-*.parquet`, `test-*.parquet`) inside `data/raw/`.
 
-- **A4 and A2 are not clearly different.** The paired difference in macro-F1 is +0.006 with a 95 % interval of [−0.021, +0.031], so A2 is the simpler choice with about the same quality.
-- **Simple works.** Complement Naive Bayes on binary bag-of-words was the best A2 model. Bigrams did not help (3.3k training tweets is too few for 9k+ features).
-- **Stop-word removal hurt.** The scikit-learn list contains emotional words such as *cry*, *alone* and *empty*. The pipeline still protects negations.
-- **My own embeddings are too weak** (50,939 training tokens, 55.5 % of word types missing). Pretrained GloVe-Twitter is clearly better.
-- **Optimism is the hardest class** (test F1 between 0.29 and 0.48). Most of its errors are predicted as anger.
-- **Errors** come from sarcasm, emojis removed by the cleaning, neutral news-style tweets, and political tweets. 143 tweets (10.1 %) are wrong for all four approaches.
+### 3. Run Notebooks Sequentially
+Execute the notebooks in numerical order from `notebooks/`:
 
-## Limitations
+1. **`01_data_eda_preprocessing.ipynb`** — Audits data quality/leakage, generates EDA plots, applies all 4 preprocessing variants and A1 feature extraction, and saves `data/processed/{train,val,test}.parquet`.
+2. **`02_train_A1_handcrafted.ipynb`** — Trains Logistic Regression & Random Forest on 6 vs. 14 hand-crafted features; saves `models/A1/model.joblib` and `spec.json`.
+3. **`03_train_A2_bow_tfidf.ipynb`** — Runs 5-stage ablation (7 classifiers, 4 preprocessing variants, 8 BoW/TF-IDF representations, vocabulary pruning, hyperparameter grid); saves `models/A2/model.joblib`, `vectorizer.joblib`, and `spec.json`.
+4. **`04_train_A3_embeddings.ipynb`** — Trains custom Skip-gram/CBOW models (`models/A3/word2vec/`), downloads pretrained `glove-twitter-100`, evaluates mean vs. IDF-weighted pooling across dense classifiers, and saves `models/A3/model.joblib` and `spec.json`.
+5. **`05_train_A4_hybrid.ipynb`** — Loads `models/A2/spec.json` and `models/A3/spec.json`, tunes scaling weight $\alpha$ and regularization $C$ for concatenated `[TF-IDF/BoW | scaled GloVe]`, and saves `models/A4/model.joblib`, `vectorizer.joblib`, `scaler.joblib`, and `spec.json`.
+6. **`06_evaluation_prediction.ipynb`** — Loads all four finalists, performs the **single test-set evaluation pass**, computes 500-iteration bootstrap 95% confidence intervals, exports all tables/figures to `results/`, and runs live inference examples.
 
-Small dataset, only 4 emotions, hand-made seed lexicons, emojis are removed by the cleaning step, and models are selected on a validation set of only 374 tweets (no cross-validation), so differences of about 1 point are noise. Some dataset words (*musically*, *mhchat*) are topic or hashtag artefacts, not emotion.
+---
 
-## How to run
+## Runtime Download Notes
 
-1. Put the three parquet files (`train-*.parquet`, `validation-*.parquet`, `test-*.parquet`) in a folder named `dataset/` (or next to the notebook). The notebook looks in `dataset/` and then in `.`, even though one text cell says `data/`.
-2. Install the packages:
-   ```
-   pip install pandas numpy scikit-learn matplotlib nltk gensim pyarrow joblib
-   ```
-3. Open the notebook and run all cells. Two downloads happen on the first run: the NLTK `opinion_lexicon` (a small fallback list is used if it fails) and the `glove-twitter-100` vectors through `gensim` (about 75 s in my run; if it fails, the notebook continues with my own embeddings only).
-4. Random seed is 42.
-
-## Output files
-
-| Folder | Content |
-|---|---|
-| `figures/` | all plots saved by the notebook |
-| `save/` | `model_comparison.csv`, `per_class_f1.csv`, `validation_experiments.csv`, `test_predictions.csv`, `best_model.joblib` (the best approach, used by the demo at the end) |
-
-## Future work
-
-Emoji-aware tokens, a fine-tuned transformer (BERTweet or RoBERTa-Twitter), data augmentation for optimism, cross-validation, and class re-weighting.
+- **Pretrained GloVe-Twitter (`glove-twitter-100`):** To keep the repository lightweight and avoid redistributing a ~390 MB binary archive, `glove-twitter-100` (1,193,514 vocabulary, 100 dimensions) is **not stored in `models/A3/`**. Instead, `gensim.downloader.load("glove-twitter-100")` downloads and caches it automatically at runtime in Notebooks 04, 05, and 06 (first download takes ~60–90 seconds depending on network speed; subsequent runs load from `~/gensim-data/`). If offline, Notebook 04 gracefully falls back to the locally trained `own Word2Vec` KeyedVectors saved in `models/A3/word2vec/`.
+- **NLTK Opinion Lexicon:** `src/features.py` downloads `nltk.corpus.opinion_lexicon` quietly at runtime if not cached, with a built-in offline fallback dictionary.

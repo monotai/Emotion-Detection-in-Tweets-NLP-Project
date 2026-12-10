@@ -1,0 +1,18 @@
+{
+  "approach": "A2",
+  "config": "Complement NB {'alpha': 1.0}",
+  "val_macro_f1": 0.6344,
+  "fit_time": 0.0,
+  "prep_label": "no stop-word removal",
+  "prep_col": "clean_no_stop",
+  "vec_kind": "count",
+  "vec_kwargs": {
+    "binary": true,
+    "min_df": 1,
+    "max_features": 3000
+  },
+  "model_name": "Complement NB",
+  "model_kwargs": {
+    "alpha": 1.0
+  }
+}

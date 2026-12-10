@@ -1,0 +1,10 @@
+{
+  "approach": "A3",
+  "config": "pretrained glove-twitter-100 | mean | LR C=0.1",
+  "val_macro_f1": 0.5836,
+  "fit_time": 0.02,
+  "source": "pretrained glove-twitter-100",
+  "pooling": "mean",
+  "use_idf": false,
+  "model_name": "LR C=0.1"
+}

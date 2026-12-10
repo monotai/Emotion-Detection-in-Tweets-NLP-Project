@@ -1,0 +1,26 @@
+{
+  "approach": "A1",
+  "config": "all 14 features | Logistic Regression (balanced)",
+  "val_macro_f1": 0.5083,
+  "fit_time": 0.01,
+  "feature_cols": [
+    "x1_pos_words",
+    "x2_neg_words",
+    "x3_negation",
+    "x4_pronouns",
+    "x5_exclamation",
+    "x6_log_length",
+    "x7_question",
+    "x8_hashtags",
+    "x9_caps_ratio",
+    "x10_elongated",
+    "seed_anger",
+    "seed_joy",
+    "seed_optimism",
+    "seed_sadness"
+  ],
+  "model_name": "Logistic Regression",
+  "model_kwargs": {
+    "class_weight": "balanced"
+  }
+}

@@ -1,0 +1,5 @@
+approach,macro_f1,ci_low,ci_high
+A4 Hybrid TF-IDF + embeddings,0.6731,0.644,0.703
+A2 TF-IDF / Bag-of-Words,0.6665,0.638,0.694
+A3 Word embeddings,0.6335,0.604,0.661
+A1 Hand-crafted features,0.5607,0.535,0.584
