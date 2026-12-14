@@ -1,29 +1,29 @@
 approach,stage,config,accuracy,macro_f1,weighted_f1,fit_time
-A3,0 own variants,skip-gram window=2,0.5722,0.4636,0.5533,0.03
-A3,0 own variants,skip-gram window=5,0.5642,0.4905,0.5525,0.02
-A3,0 own variants,skip-gram window=10,0.5882,0.5026,0.5725,0.02
-A3,0 own variants,CBOW window=5,0.5294,0.4059,0.4972,0.07
-A3,classifier,own Word2Vec | mean | LR C=0.1,0.5882,0.5026,0.5725,0.02
-A3,classifier,own Word2Vec | mean | LR C=1,0.5829,0.4984,0.5693,0.02
-A3,classifier,own Word2Vec | mean | LR C=0.1 balanced,0.5107,0.4709,0.5289,0.01
-A3,classifier,own Word2Vec | mean | Linear SVM C=0.01,0.5829,0.4688,0.5603,0.08
-A3,classifier,own Word2Vec | mean | MLP (128),0.5374,0.4531,0.5229,0.36
-A3,classifier,own Word2Vec | mean | Random Forest,0.5187,0.3475,0.4607,0.67
-A3,classifier,own Word2Vec | idf-weighted mean | LR C=0.1,0.5856,0.4917,0.5704,0.02
-A3,classifier,own Word2Vec | idf-weighted mean | LR C=1,0.5909,0.4884,0.5749,0.02
-A3,classifier,own Word2Vec | idf-weighted mean | LR C=0.1 balanced,0.5214,0.4843,0.5347,0.02
-A3,classifier,own Word2Vec | idf-weighted mean | Linear SVM C=0.01,0.5936,0.4908,0.5742,0.08
-A3,classifier,own Word2Vec | idf-weighted mean | MLP (128),0.5695,0.4861,0.5584,0.37
-A3,classifier,own Word2Vec | idf-weighted mean | Random Forest,0.5374,0.3699,0.4867,0.62
+A3,0 own variants,skip-gram window=2,0.5668,0.4604,0.5488,0.03
+A3,0 own variants,skip-gram window=5,0.5829,0.5084,0.5689,0.02
+A3,0 own variants,skip-gram window=10,0.5749,0.4943,0.5618,0.02
+A3,0 own variants,CBOW window=5,0.5267,0.407,0.4972,0.06
+A3,classifier,own Word2Vec | mean | LR C=0.1,0.5829,0.5084,0.5689,0.02
+A3,classifier,own Word2Vec | mean | LR C=1,0.5615,0.5002,0.5515,0.02
+A3,classifier,own Word2Vec | mean | LR C=0.1 balanced,0.4759,0.4393,0.4967,0.01
+A3,classifier,own Word2Vec | mean | Linear SVM C=0.01,0.5722,0.4813,0.5521,0.08
+A3,classifier,own Word2Vec | mean | MLP (128),0.516,0.4188,0.4992,0.43
+A3,classifier,own Word2Vec | mean | Random Forest,0.5214,0.3454,0.4584,0.69
+A3,classifier,own Word2Vec | idf-weighted mean | LR C=0.1,0.5588,0.474,0.5467,0.02
+A3,classifier,own Word2Vec | idf-weighted mean | LR C=1,0.5642,0.4816,0.5537,0.02
+A3,classifier,own Word2Vec | idf-weighted mean | LR C=0.1 balanced,0.4679,0.4277,0.488,0.02
+A3,classifier,own Word2Vec | idf-weighted mean | Linear SVM C=0.01,0.5668,0.4784,0.5494,0.12
+A3,classifier,own Word2Vec | idf-weighted mean | MLP (128),0.5267,0.448,0.5156,0.31
+A3,classifier,own Word2Vec | idf-weighted mean | Random Forest,0.5401,0.3733,0.4884,0.67
 A3,classifier,pretrained glove-twitter-100 | mean | LR C=0.1,0.6604,0.5836,0.653,0.02
 A3,classifier,pretrained glove-twitter-100 | mean | LR C=1,0.6444,0.5587,0.6373,0.03
 A3,classifier,pretrained glove-twitter-100 | mean | LR C=0.1 balanced,0.5963,0.5481,0.6125,0.02
 A3,classifier,pretrained glove-twitter-100 | mean | Linear SVM C=0.01,0.6631,0.5672,0.6488,0.09
-A3,classifier,pretrained glove-twitter-100 | mean | MLP (128),0.6551,0.5816,0.6471,0.91
-A3,classifier,pretrained glove-twitter-100 | mean | Random Forest,0.6176,0.4599,0.5858,0.63
+A3,classifier,pretrained glove-twitter-100 | mean | MLP (128),0.6551,0.5816,0.6471,0.36
+A3,classifier,pretrained glove-twitter-100 | mean | Random Forest,0.6176,0.4599,0.5858,0.67
 A3,classifier,pretrained glove-twitter-100 | idf-weighted mean | LR C=0.1,0.6444,0.5543,0.6348,0.02
 A3,classifier,pretrained glove-twitter-100 | idf-weighted mean | LR C=1,0.6471,0.5644,0.6388,0.03
 A3,classifier,pretrained glove-twitter-100 | idf-weighted mean | LR C=0.1 balanced,0.6257,0.5746,0.6402,0.02
-A3,classifier,pretrained glove-twitter-100 | idf-weighted mean | Linear SVM C=0.01,0.6497,0.5327,0.6306,0.09
-A3,classifier,pretrained glove-twitter-100 | idf-weighted mean | MLP (128),0.6471,0.5622,0.6388,1.47
+A3,classifier,pretrained glove-twitter-100 | idf-weighted mean | Linear SVM C=0.01,0.6497,0.5327,0.6306,0.08
+A3,classifier,pretrained glove-twitter-100 | idf-weighted mean | MLP (128),0.6471,0.5622,0.6388,0.79
 A3,classifier,pretrained glove-twitter-100 | idf-weighted mean | Random Forest,0.6257,0.5145,0.5987,0.65

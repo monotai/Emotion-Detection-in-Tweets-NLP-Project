@@ -2,7 +2,7 @@
   "approach": "A1",
   "config": "all 14 features | Logistic Regression (balanced)",
   "val_macro_f1": 0.5083,
-  "fit_time": 0.01,
+  "fit_time": 0.03,
   "feature_cols": [
     "x1_pos_words",
     "x2_neg_words",

@@ -1,9 +1,9 @@
 approach,stage,config,accuracy,macro_f1,weighted_f1,fit_time
-A1,features,all 14 features | Logistic Regression (balanced),0.5561,0.5083,0.5746,0.01
-A1,features,all 14 features | Logistic Regression,0.6257,0.4945,0.5999,0.02
-A1,features,all 14 features | Random Forest (balanced),0.5588,0.4721,0.5541,0.52
-A1,features,all 14 features | Random Forest,0.5588,0.459,0.551,0.41
-A1,features,six original features | Logistic Regression (balanced),0.4519,0.4054,0.4647,0.01
-A1,features,six original features | Random Forest (balanced),0.4412,0.3798,0.4474,0.45
-A1,features,six original features | Random Forest,0.4572,0.3776,0.4587,0.55
+A1,features,all 14 features | Logistic Regression (balanced),0.5561,0.5083,0.5746,0.03
+A1,features,all 14 features | Logistic Regression,0.6257,0.4945,0.5999,0.03
+A1,features,all 14 features | Random Forest (balanced),0.5588,0.4721,0.5541,0.62
+A1,features,all 14 features | Random Forest,0.5588,0.459,0.551,0.44
+A1,features,six original features | Logistic Regression (balanced),0.4519,0.4054,0.4647,0.0
+A1,features,six original features | Random Forest (balanced),0.4412,0.3798,0.4474,0.72
+A1,features,six original features | Random Forest,0.4572,0.3776,0.4587,0.37
 A1,features,six original features | Logistic Regression,0.5214,0.3123,0.4299,0.01
